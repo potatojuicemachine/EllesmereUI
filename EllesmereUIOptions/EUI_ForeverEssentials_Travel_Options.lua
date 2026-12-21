@@ -369,5 +369,34 @@ _G._EUI_BuildFlightTimerPage = function(pageName, parent, yOffset)
         }, { disabled = off, disabledTooltip = "Flight Timer" })
     end
 
+    _, h = W:Spacer(parent, y, 20);  y = y - h
+
+    ---------------------------------------------------------------------------
+    --  TRANSPORT TIMER
+    ---------------------------------------------------------------------------
+    local TT = EllesmereUI._TransportTimer
+    if TT then
+        local function ttOff()
+            return not TT.Get("enabled")
+        end
+
+        _, h = W:SectionHeader(parent, "TRANSPORT TIMER", y);  y = y - h
+
+        _, h = W:DualRow(parent, y,
+            { type = "toggle", text = "Enable Transport Timer",
+              tooltip = "Shows when the next boat, zeppelin or tram departs.",
+              getValue = function() return not ttOff() end,
+              setValue = function(v)
+                  TT.Cfg().enabled = v
+                  EllesmereUI:RefreshPage()
+              end },
+            { type = "toggle", text = "Share Departure Times",
+              tooltip = "Syncs your departure times with other players who share their transport times.",
+              disabled = ttOff, disabledTooltip = "Transport Timer",
+              getValue = function() return TT.Get("share") end,
+              setValue = function(v) TT.Cfg().share = v end }
+        );  y = y - h
+    end
+
     return math.abs(y)
 end

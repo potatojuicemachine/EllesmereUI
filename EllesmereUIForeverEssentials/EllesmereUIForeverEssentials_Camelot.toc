@@ -54,6 +54,9 @@ EllesmereUIForeverEssentials_BiomeGear.lua
 EllesmereUIForeverEssentials_FlightTimerData.lua
 EllesmereUIForeverEssentials_FlightTimer.lua
 
+# Travel (transport timer)
+EllesmereUIForeverEssentials_TransportTimer.lua
+
 # World map zone levels
 EllesmereUIForeverEssentials_ZoneLevels.lua
 
