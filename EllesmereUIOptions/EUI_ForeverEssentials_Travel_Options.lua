@@ -388,13 +388,14 @@ _G._EUI_BuildFlightTimerPage = function(pageName, parent, yOffset)
               getValue = function() return not ttOff() end,
               setValue = function(v)
                   TT.Cfg().enabled = v
+                  TT.Apply()
                   EllesmereUI:RefreshPage()
               end },
-            { type = "toggle", text = "Share Departure Times",
-              tooltip = "Syncs your departure times with other players who share their transport times.",
+            { type = "toggle", text = "Tune Departure Times",
+              tooltip = "Lets you correct the departure times when they are off.",
               disabled = ttOff, disabledTooltip = "Transport Timer",
-              getValue = function() return TT.Get("share") end,
-              setValue = function(v) TT.Cfg().share = v end }
+              getValue = function() return TT.Get("tune") end,
+              setValue = function(v) TT.Cfg().tune = v end }
         );  y = y - h
     end
 
