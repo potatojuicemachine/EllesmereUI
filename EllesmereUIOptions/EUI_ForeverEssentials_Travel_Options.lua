@@ -384,7 +384,7 @@ _G._EUI_BuildFlightTimerPage = function(pageName, parent, yOffset)
 
         _, h = W:DualRow(parent, y,
             { type = "toggle", text = "Enable Transport Timer",
-              tooltip = "Shows when the next boat, zeppelin or tram departs.",
+              tooltip = "Near a dock, shows when the next boats, zeppelins or trams depart.",
               getValue = function() return not ttOff() end,
               setValue = function(v)
                   TT.Cfg().enabled = v
@@ -392,10 +392,10 @@ _G._EUI_BuildFlightTimerPage = function(pageName, parent, yOffset)
                   EllesmereUI:RefreshPage()
               end },
             { type = "toggle", text = "Tune Departure Times",
-              tooltip = "Lets you correct the departure times when they are off.",
+              tooltip = "Adds a button to each departure. Click it the moment the transport leaves to correct its times.",
               disabled = ttOff, disabledTooltip = "Transport Timer",
               getValue = function() return TT.Get("tune") end,
-              setValue = function(v) TT.Cfg().tune = v end }
+              setValue = function(v) TT.Cfg().tune = v; TT.Apply() end }
         );  y = y - h
     end
 
